@@ -1,4 +1,10 @@
-"""Failure gallery from results/errors.csv."""
+"""Failure gallery from results/errors.csv.
+
+1. python src/gallery.py            -> results/errors_unsorted.png (all errors, numbered)
+2. open results/errors.csv, fill the 'cause' column for each error with ONE of:
+       light, angle, background, look_alike, label_error, other
+3. python src/gallery.py            -> results/failure_gallery.png (errors grouped by cause)
+"""
 import csv
 import textwrap
 from pathlib import Path
@@ -20,8 +26,22 @@ def tile(ax, row, n):
     ax.axis("off")
 
 
+def read_errors(path="results/errors.csv"):
+    """Read errors.csv even after Excel saved it: BOM, ';' separators, TRUE/FALSE headers,
+    comma decimals and stray spaces are all normalised."""
+    text = open(path, encoding="utf-8-sig").read()
+    delim = ";" if text.splitlines()[0].count(";") > text.splitlines()[0].count(",") else ","
+    rows = []
+    for r in csv.DictReader(text.splitlines(), delimiter=delim):
+        r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
+        r["confidence"] = r.get("confidence", "0").replace(",", ".") or "0"
+        r["cause"] = r.get("cause", "").lower().replace("-", "_").replace(" ", "_")
+        rows.append(r)
+    return rows
+
+
 def main():
-    rows = list(csv.DictReader(open("results/errors.csv", encoding="utf-8")))
+    rows = read_errors()
     filled = [r for r in rows if r["cause"].strip()]
     if not filled:
         cols = 8

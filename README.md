@@ -87,3 +87,12 @@ python dedupe.py --raw raw --apply                   # remove burst/near-identic
 python prepare_test_set.py --raw raw --out data/test # EXIF-free repo copies + manifest
 ```
 `raw/` (the originals) is kept locally and is not in the repository.
+
+## Weights
+
+Weights can be downloaded at https://drive.google.com/file/d/14gIB_5f6xV-R2xq1yjV-wbdDUZoxzXKy/view?usp=sharing.
+
+Then run:
+```
+python src/demo.py data/test/playing
+```

@@ -14,7 +14,7 @@ from models import build
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--weights", default="weights/resnet18_best.pt")
+    ap.add_argument("--weights", default="weights/weights/resnet18_best.pt")
     ap.add_argument("--threshold", type=float, default=None)
     ap.add_argument("--no-temperature", action="store_true")
     a = ap.parse_args()
