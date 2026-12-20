@@ -12,6 +12,7 @@ __pycache__/
 .idea/
 raw set/
 idea/
+data/web_candidates.json
 
 # model weights go to Hugging Face / Google Drive, not git
 *.pt
